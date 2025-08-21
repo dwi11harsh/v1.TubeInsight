@@ -1,14 +1,44 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React, { useState } from "react"
+import { Navigation } from "@/components/layout/Navigation"
+import { Home } from "@/pages/Home"
+import { Pricing } from "@/pages/Pricing"
 
 const Index = () => {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
-};
+  const [currentPage, setCurrentPage] = useState("home")
 
-export default Index;
+  const renderPage = () => {
+    switch (currentPage) {
+      case "home":
+        return <Home onNavigate={setCurrentPage} />
+      case "pricing":
+        return <Pricing onNavigate={setCurrentPage} />
+      case "chat":
+        // TODO: Implement chat page
+        return <div className="min-h-screen pt-24 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-4xl font-bold mb-4">Chat Coming Soon</h1>
+            <p className="text-xl text-muted-foreground">This feature will be available after authentication is implemented.</p>
+          </div>
+        </div>
+      case "downloads":
+        // TODO: Implement downloads page
+        return <div className="min-h-screen pt-24 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-4xl font-bold mb-4">Downloads Coming Soon</h1>
+            <p className="text-xl text-muted-foreground">This feature will be available after authentication is implemented.</p>
+          </div>
+        </div>
+      default:
+        return <Home onNavigate={setCurrentPage} />
+    }
+  }
+
+  return (
+    <div className="min-h-screen">
+      <Navigation currentPage={currentPage} onNavigate={setCurrentPage} />
+      {renderPage()}
+    </div>
+  )
+}
+
+export default Index
